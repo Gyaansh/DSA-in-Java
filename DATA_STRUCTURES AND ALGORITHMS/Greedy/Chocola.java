@@ -1,6 +1,4 @@
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
 
 public class Chocola {
     static int minCost(int[] horizontal, int[] vertical) {
