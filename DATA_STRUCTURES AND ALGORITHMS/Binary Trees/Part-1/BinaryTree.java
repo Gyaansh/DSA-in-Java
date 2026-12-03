@@ -41,7 +41,8 @@ public class BinaryTree {
     }
 
     public static void inorder(Node root) {
-        if (root == null) return;
+        if (root == null)
+            return;
 
         inorder(root.left);
         System.out.print(root.data + " ");
@@ -49,7 +50,8 @@ public class BinaryTree {
     }
 
     public static void postorder(Node root) {
-        if (root == null) return;
+        if (root == null)
+            return;
 
         postorder(root.left);
         postorder(root.right);
@@ -57,41 +59,58 @@ public class BinaryTree {
     }
 
     public static int height(Node root) {
-        if (root == null) return 0;
+        if (root == null)
+            return 0;
 
         return Math.max(height(root.left), height(root.right)) + 1;
     }
+
     public static void levelOrder(Node root) {
-    if (root == null) {
-        return;
-    }
+        if (root == null) {
+            return;
+        }
 
-    Queue<Node> q = new LinkedList<>();
-    q.add(root);
-    q.add(null);
+        Queue<Node> q = new LinkedList<>();
+        q.add(root);
+        q.add(null);
 
-    while (!q.isEmpty()) {
-        Node curr = q.remove();
+        while (!q.isEmpty()) {
+            Node curr = q.remove();
 
-        if (curr == null) {
-            System.out.println();
+            if (curr == null) {
+                System.out.println();
 
-            if (q.isEmpty()) {
-                break;
-            }
+                if (q.isEmpty()) {
+                    break;
+                }
 
-            q.add(null);
-        } else {
-            System.out.print(curr.data + " ");
+                q.add(null);
+            } else {
+                System.out.print(curr.data + " ");
 
-            if (curr.left != null) {
-                q.add(curr.left);
-            }
+                if (curr.left != null) {
+                    q.add(curr.left);
+                }
 
-            if (curr.right != null) {
-                q.add(curr.right);
+                if (curr.right != null) {
+                    q.add(curr.right);
+                }
             }
         }
     }
-}
+    static int count(Node root){
+        if(null == root)
+            return 0;
+        int left = count(root.left);
+        int right = count(root.right);
+        return left + right + 1;
+    }
+    static int sum(Node root){
+        if(null == root){
+            return 0;
+        }
+        int leftSum = sum(root.left);
+        int rightSum = sum(root.right);
+        return leftSum + rightSum + root.data;
+    }
 }
