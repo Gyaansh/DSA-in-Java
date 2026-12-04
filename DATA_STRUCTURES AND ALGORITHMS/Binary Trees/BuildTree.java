@@ -8,8 +8,10 @@ public class BuildTree {
         // BinaryTree.inorder(root);
         // BinaryTree.postorder(root);
         // BinaryTree.levelOrder(root);
-        System.out.println(BinaryTree.height(root));
-        System.out.println(BinaryTree.count(root));
-        System.out.println(BinaryTree.sum(root));
+        // System.out.println(BinaryTree.height(root));
+        // System.out.println(BinaryTree.count(root));
+        // System.out.println(BinaryTree.sum(root));
+        BinaryTree.diameter(root);
+        System.out.println(BinaryTree.diameter);
     }
 }

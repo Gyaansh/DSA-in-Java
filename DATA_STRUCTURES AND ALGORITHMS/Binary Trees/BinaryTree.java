@@ -98,19 +98,33 @@ public class BinaryTree {
             }
         }
     }
-    static int count(Node root){
-        if(null == root)
+
+    static int count(Node root) {
+        if (null == root)
             return 0;
         int left = count(root.left);
         int right = count(root.right);
         return left + right + 1;
     }
-    static int sum(Node root){
-        if(null == root){
+
+    static int sum(Node root) {
+        if (null == root) {
             return 0;
         }
         int leftSum = sum(root.left);
         int rightSum = sum(root.right);
         return leftSum + rightSum + root.data;
+    }
+
+    static int diameter = 0;
+
+    static int diameter(Node root) {
+        if (root == null)
+            return 0;
+        int left = diameter(root.left);
+        int right = diameter(root.right);
+        int sum = left + right + 1; // diameter from current node (left height + right height)
+        diameter = Math.max(diameter, sum);
+        return Math.max(left, right) + 1; // return max height
     }
 }
